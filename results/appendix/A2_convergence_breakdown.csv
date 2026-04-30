@@ -1,0 +1,7 @@
+platform,algo,n_runs,n_ok,n_failed,conv_min_pct,conv_mean_pct,conv_max_pct,interpretation
+pi4,openvins,7,6,1,90.0,95.5,100.0,Converges on all but of_5 (algorithmic divergence shared with pi5)
+pi4,svo_pro,7,6,1,100.0,100.0,100.0,Always 100% conv when not failed; outdoor_45 fails before init
+pi4,vins_mono,7,7,0,40.0,43.4,48.5,Slow init under CPU pressure; first ~50% of bag has no poses
+pi5,openvins,7,6,1,95.0,98.6,100.0,Same divergent dataset as pi4 (of_5)
+pi5,svo_pro,7,6,1,100.0,100.0,100.0,Same outdoor_45 failure
+pi5,vins_mono,7,7,0,80.0,81.2,82.4,Faster CPU lifts conv from ~45% (pi4) to ~80%

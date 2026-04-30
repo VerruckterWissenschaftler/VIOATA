@@ -1,0 +1,49 @@
+label: "outdoor_45_davis"
+id: outdoor_45_calib_davis
+cameras:
+- camera:
+    label: cam0
+    id: outdoor_45_davis_cam0
+    line-delay-nanoseconds: 0
+    image_height: 260
+    image_width: 346
+    type: pinhole
+    intrinsics:
+      cols: 1
+      rows: 4
+      data: [171.3189331749973, 171.16692506281044, 163.16606072570642, 134.5434626825864]
+    distortion:
+      type: equidistant
+      parameters:
+        cols: 1
+        rows: 4
+        data: [-0.029972792860434635, 0.0006320907049280105, -0.0031606524316315924, 0.0002443885128981053]
+  # T_B_C = T_imu_cam from camchain-imucam outdoor_45_calib_davis_imu
+  T_B_C:
+    cols: 4
+    rows: 4
+    data: [ 0.9999981428301098, -0.0019146079880968678, -0.00022048261423629378,  0.001766255281872623,
+            0.0019147782261195044,  0.9999978668768189,   0.0007745102689490837,  -0.0026482043960448266,
+            0.00021899926037192538, -0.00077493100586091,  0.9999996757605775,    -0.0277503831648819,
+            0.0, 0.0, 0.0, 1.0]
+
+imu_params:
+  delay_imu_cam: 0.005731848483612228
+  max_imu_delta_t: 0.01
+  acc_max: 176.0
+  omega_max: 17.0
+  sigma_omega_c: 0.05
+  sigma_acc_c: 0.1
+  sigma_omega_bias_c: 4.0e-05
+  sigma_acc_bias_c: 0.002
+  sigma_integration: 0.0
+  g: 9.8082
+  imu_rate: 1000
+
+imu_initialization:
+  velocity: [0.0, 0.0, 0.0]
+  omega_bias: [0.0, 0.0, 0.0]
+  acc_bias: [0.0, 0.0, 0.0]
+  velocity_sigma: 2.0
+  omega_bias_sigma: 0.01
+  acc_bias_sigma: 0.1

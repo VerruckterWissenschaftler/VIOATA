@@ -1,0 +1,41 @@
+# Dataset: UZH-FPV indoor_forward sequence 3 (DAVIS346) — PC local run config
+
+svo_pro:
+  bag: if_3_davis.bag
+  datasets_dir: D:/VIOATA/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pc/svo_config/outdoor_forward
+  results_dir: D:/VIOATA/results/runs/svo_pro/if_3_pc
+  launch_file: davis.launch
+  bag_rate: "1.5"
+
+vins_mono:
+  bag: if_3_davis.bag
+  datasets_dir: D:/VIOATA/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pc/vins_mono_config/outdoor_forward_davis_pinhole
+  results_dir: D:/VIOATA/results/runs/vins_mono/if_3_pc
+  image_topic: /dvs/image_raw
+  imu_topic: /dvs/imu
+  bag_rate: "1.0"
+  undistort:
+    fx_raw: 174.23979032083346
+    fy_raw: 174.11105443010973
+    cx_raw: 163.91078563399876
+    cy_raw: 140.9726709818771
+    k1: -0.03560363132286886
+    k2:  0.001974723646350411
+    k3: -0.0045671620060236855
+    k4:  0.0011707729112974909
+    width: 346
+    height: 260
+
+openvins:
+  dataset: if_3_davis
+  datasets_dir: D:/VIOATA/datasets/ros2
+  config_dir: D:/VIOATA/datasets/configs/pc/openvins_config/outdoor_forward_davis
+  results_dir: D:/VIOATA/results/runs/openvins/if_3_pc
+  mode: mono
+  bag_rate: "1.5"
+
+groundtruth:
+  file: D:/VIOATA/datasets/groundtruth/if_3_davis_gt.txt
+  bag: D:/VIOATA/datasets/ros2/if_3_davis

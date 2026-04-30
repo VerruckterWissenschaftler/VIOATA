@@ -1,0 +1,26 @@
+<!-- Headless mono VIO for EuRoC dataset -->
+<!-- Loop closure + global map disabled — odometry only, lighter for Pi -->
+<launch>
+  <arg name="calib_file" default="$(find svo_ros)/param/calib/euroc_mono.yaml"/>
+
+  <node pkg="svo_ros" type="svo_node" name="svo" clear_params="true" output="screen" args="--v=0">
+    <param name="cam0_topic" value="/cam0/image_raw" type="str" />
+    <param name="imu_topic"  value="/imu0" type="str" />
+    <param name="calib_file" value="$(arg calib_file)" />
+    <rosparam file="$(find svo_ros)/param/vio_mono.yaml" />
+
+    <!-- Disable loop closure and global map — odometry only -->
+    <param name="runlc"             value="false" />
+    <param name="use_loop_closing"  value="false" />
+    <param name="use_global_map"    value="false" />
+
+    <!-- Backend Ceres optimizer threads -->
+    <param name="backend_opt_threads" value="4" />
+
+    <!-- Reduce image publishing overhead (headless: no consumer, but still serialized) -->
+    <param name="publish_img_pyr_level"  value="2" />
+    <param name="publish_every_nth_img"  value="10" />
+
+  </node>
+
+</launch>

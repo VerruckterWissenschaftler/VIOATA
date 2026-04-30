@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  openvins:
+    build:
+      context: .
+      args:
+        # Reduce to 2 on Raspberry Pi to avoid running out of RAM during build
+        BUILD_JOBS: 4
+    image: openvins:latest
+    container_name: openvins
+    network_mode: host
+    environment:
+      - ROS_DOMAIN_ID=0
+      - DISPLAY=${DISPLAY}
+    volumes:
+      # X11 display forwarding (for rviz2 / GUI tools)
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      # Mount a local folder with your rosbag datasets
+      - ./datasets:/datasets
+    stdin_open: true
+    tty: true

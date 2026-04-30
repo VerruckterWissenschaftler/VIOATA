@@ -1,0 +1,23 @@
+services:
+  svo_pro:
+    build:
+      context: .
+      args:
+        # Ceres compilation is very RAM-hungry; keep at 2 unless you have 32GB+ RAM
+        # Increase to 4 on high-RAM machines: docker compose build --build-arg BUILD_JOBS=4
+        BUILD_JOBS: 8
+    image: svo_pro:latest
+    container_name: svo_pro
+    network_mode: host
+    environment:
+      - ROS_MASTER_URI=http://localhost:11311
+      - DISPLAY=${DISPLAY}
+    volumes:
+      # X11 display forwarding (for rviz / GUI tools)
+      - /tmp/.X11-unix:/tmp/.X11-unix
+      # On Pi: mount USB drive results directory for pose bags output
+      # Change to /mnt/usb/results:/results on Pi
+      - ./datasets:/datasets
+      - ./results:/results
+    stdin_open: true
+    tty: true

@@ -1,0 +1,3 @@
+[ERROR] found no matching timestamps between D:/thesis_work_folder/datasets/groundtruth/o45_1_davis_gt.txt and D:\thesis_work_folder\results\svo_pro\outdoor_45_pi5\bench\traj.txt with max. time diff 0.05 (s) and time offset 0.0 (s)
+
+--- stderr ---

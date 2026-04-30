@@ -1,0 +1,73 @@
+%YAML:1.0
+
+# VINS-Mono ??????? UZH-FPV outdoor_45 (DAVIS346, relay-undistorted pinhole)
+# Relay: cv2.fisheye.initUndistortRectifyMap produces pinhole image with same K, zero distortion.
+
+imu_topic: "/dvs/imu"
+image_topic: "/dvs/image_raw"
+output_path: "/results/"
+
+model_type: PINHOLE
+camera_name: camera
+image_width: 346
+image_height: 260
+distortion_parameters:
+   k1: 0.0
+   k2: 0.0
+   p1: 0.0
+   p2: 0.0
+projection_parameters:
+   fx: 171.3189331749973
+   fy: 171.16692506281044
+   cx: 163.16606072570642
+   cy: 134.5434626825864
+
+estimate_extrinsic: 0
+
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 0.9999981428301098, -0.0019146079880968678, -0.00022048261423629378,
+           0.0019147782261195044,  0.9999978668768189,   0.0007745102689490837,
+           0.00021899926037192538, -0.00077493100586091,  0.9999996757605775]
+
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.001766255281872623, -0.0026482043960448266, -0.0277503831648819]
+
+td: 0.005732
+
+max_cnt: 140
+min_dist: 20
+freq: 20
+F_threshold: 1.0
+show_track: 0
+equalize: 1
+fisheye: 0
+
+max_solver_time: 0.056
+max_num_iterations: 10
+keyframe_parallax: 5.0
+
+acc_n: 0.1
+gyr_n: 0.05
+acc_w: 0.002
+gyr_w: 4.0e-05
+g_norm: 9.81007
+
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"

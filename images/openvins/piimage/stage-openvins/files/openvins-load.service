@@ -1,0 +1,15 @@
+[Unit]
+Description=Load OpenVINS Docker image on first boot
+After=docker.service
+Requires=docker.service
+ConditionPathExists=/opt/openvins/openvins_arm64.tar.gz
+
+[Service]
+Type=oneshot
+ExecStart=/opt/openvins/load_openvins.sh
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

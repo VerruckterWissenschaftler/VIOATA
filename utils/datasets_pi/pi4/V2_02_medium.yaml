@@ -1,0 +1,35 @@
+# Dataset: EuRoC MAV V2_02_medium — Pi4 run config
+# Camera: MT9V034 752x480 pinhole+radtan  IMU: ADIS16448 200Hz
+# GT source: /vicon/firefly_sbx/firefly_sbx (full 6DoF)
+
+svo_pro:
+  bag: V2_02_medium.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi4/svo_config/euroc
+  results_dir: D:/VIOATA/results/runs/svo_pro/euroc_V2_02_medium_pi4
+  launch_file: euroc.launch
+  image_tag: svo_pro:pi4
+  bag_rate: "1.0"
+
+vins_mono:
+  bag: V2_02_medium.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi4/vins_mono_config/euroc
+  results_dir: D:/VIOATA/results/runs/vins_mono/euroc_V2_02_medium_pi4
+  image_topic: /cam0/image_raw
+  imu_topic: /imu0
+  bag_rate: "1.0"
+  image_tag: vins_mono:pi4
+
+openvins:
+  dataset: V2_02_medium
+  datasets_dir: /mnt/usb/datasets/ros2
+  config_dir: D:/VIOATA/datasets/configs/pi4/openvins_config/euroc
+  results_dir: D:/VIOATA/results/runs/openvins/euroc_V2_02_medium_pi4
+  mode: mono
+  bag_rate: "1.0"
+
+groundtruth:
+  file: D:/VIOATA/datasets/groundtruth/V2_02_medium_gt.txt
+  bag: D:/VIOATA/datasets/ros2/V2_02_medium
+  topic: /vicon/firefly_sbx/firefly_sbx

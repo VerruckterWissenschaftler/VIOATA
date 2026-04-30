@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or harness in your research, please cite the bachelor thesis below."
+title: "VIOATA — Comparative Analysis of Visual-Inertial Odometry Algorithms for Real-Time Onboard Processing on Resource-Constrained UAVs"
+abstract: >
+  A reproducible benchmarking harness for monocular visual-inertial odometry
+  on Raspberry Pi hardware. Evaluates SVO Pro, VINS-Mono, and OpenVINS across
+  EuRoC MAV, TUM-VI, UZH-FPV, and NTU VIRAL datasets on Raspberry Pi 4 and Pi 5.
+authors:
+  - family-names: Ishchuk
+    given-names: Dmytro
+type: software
+version: "1.0.0"
+date-released: "2026-04-30"
+license: MIT
+repository-code: "https://github.com/VerruckterWissenschaftler/VIOATA"
+keywords:
+  - visual-inertial odometry
+  - VIO
+  - SLAM
+  - Raspberry Pi
+  - benchmarking
+  - UAV
+  - autonomous navigation
+  - GPS-denied navigation
+preferred-citation:
+  type: thesis
+  thesis-type: "Bachelor's thesis"
+  title: "Comparative Analysis of Visual-Inertial Odometry Algorithms for Real-Time Onboard Processing on Resource-Constrained UAVs"
+  authors:
+    - family-names: Ishchuk
+      given-names: Dmytro
+  institution:
+    name: "Ukrainian Catholic University"
+  year: 2026
+  month: 4

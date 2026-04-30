@@ -1,0 +1,46 @@
+# Dataset: UZH-FPV indoor_forward sequence 3 (DAVIS346) РІР‚вЂќ Pi4 run config
+# KANNALA_BRANDT fisheye РІвЂ вЂ™ undistort relay for VINS-Mono
+
+svo_pro:
+  bag: if_3_davis.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi4/svo_config/indoor_forward
+  results_dir: D:/VIOATA/results/runs/svo_pro/if_3_pi4
+  launch_file: davis.launch
+  image_tag: svo_pro:pi4
+  bag_rate: "1.0"
+
+vins_mono:
+  bag: if_3_davis.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi4/vins_mono_config/indoor_forward_davis_pinhole
+  results_dir: D:/VIOATA/results/runs/vins_mono/if_3_pi4
+  image_topic: /dvs/image_raw
+  imu_topic: /dvs/imu
+  bag_rate: "1.0"
+  image_tag: vins_mono:pi4
+  undistort:
+    fx_raw: 172.98992850734132
+    fy_raw: 172.98303181090185
+    cx_raw: 163.33639726024606
+    cy_raw: 134.99537889030861
+    k1: -0.027576733308582076
+    k2:  0.001974723646350411
+    k3: 0.0008566938165177085
+    k4:  0.0011707729112974909
+    width: 346
+    height: 260
+
+openvins:
+  dataset: if_3_davis
+  datasets_dir: /mnt/usb/datasets/ros2
+  config_dir: D:/VIOATA/datasets/configs/pi4/openvins_config/indoor_forward_davis
+  results_dir: D:/VIOATA/results/runs/openvins/if_3_pi4
+  mode: mono
+  bag_rate: "1.0"
+  ros1_bag: if_3_davis.bag
+  ros1_datasets_dir: /mnt/usb/datasets/ros1
+
+groundtruth:
+  file: D:/VIOATA/datasets/groundtruth/if_3_davis_gt.txt
+  bag: D:/VIOATA/datasets/ros2/if_3_davis

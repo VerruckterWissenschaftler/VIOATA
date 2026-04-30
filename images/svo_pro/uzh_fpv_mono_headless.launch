@@ -1,0 +1,54 @@
+<!-- Headless mono VIO for UZH-FPV dataset (DAVIS camera) -->
+<!-- Loop closure + global map disabled — odometry only, lighter for Pi -->
+<launch>
+  <node pkg="svo_ros" type="svo_node" name="svo" clear_params="true" output="screen" args="--v=0">
+
+    <!-- Remap UZH-FPV topics to SVO expected names -->
+    <remap from="/svo/cam0/image_raw" to="/dvs/image_raw" />
+    <remap from="/svo/imu0"           to="/dvs/imu" />
+
+    <param name="cam0_topic" value="/dvs/image_raw" type="str" />
+    <param name="imu_topic"  value="/dvs/imu" type="str" />
+
+    <param name="calib_file" value="$(find svo_ros)/param/calib/davis_outdoor_forward.yaml" />
+
+    <rosparam file="$(find svo_ros)/param/vio_mono.yaml" />
+
+    <!-- Disable loop closure and global map — odometry only -->
+    <param name="runlc"             value="false" />
+    <param name="use_loop_closing"  value="false" />
+    <param name="use_global_map"    value="false" />
+
+    <!-- Backend Ceres optimizer.
+         Pi5 has 4 cores. At bag_rate=0.5 (25 Hz real), front-end needs ~1 core (40ms budget).
+         Depth filter runs async on a second core. Ceres gets the remaining 3.
+         ceres_num_threads=1: Ceres' *internal* linear solver threads — keep at 1
+         so Ceres uses exactly backend_opt_threads cores total (not N×M). -->
+    <param name="backend_opt_threads"       value="3" />
+    <param name="ceres_num_threads"         value="1" />
+    <param name="ceres_max_iteration_time"  value="0.3" />
+
+    <!-- Parallelize map point reprojection across threads (uses thread pool) -->
+    <param name="use_async_reprojectors"    value="true" />
+
+    <!-- Reduce image publishing overhead (headless: no consumer, but still serialized) -->
+    <param name="publish_img_pyr_level"  value="2" />
+    <param name="publish_every_nth_img"  value="10" />
+
+    <!-- Wide-angle equidistant lens corrections (DAVIS346 has fisheye-like distortion) -->
+    <param name="scan_epi_unit_sphere"       value="true" />
+    <param name="poseoptim_using_unit_sphere" value="true" />
+
+    <!-- Relax initialization thresholds for event camera -->
+    <param name="init_min_features"  value="40" />
+    <param name="init_min_disparity" value="20" />
+    <param name="quality_min_fts"    value="30" />
+
+    <!-- With bag_start=6 we skip the t=5.18s takeoff failure entirely.
+         Keep auto-reinitialization ON so that if the drone loses features at bag_t≈196.6
+         it tries relocalization first; a mature 24s map should let reloc succeed without
+         triggering a full backend reset. -->
+    <param name="automatic_reinitialization" value="true" />
+
+  </node>
+</launch>

@@ -1,0 +1,33 @@
+# Dataset: NTU VIRAL sbs_02 — Pi4 run config
+# PINHOLE camera — no undistort relay needed
+
+svo_pro:
+  bag: sbs_02.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi4/svo_config/eee_sbs
+  results_dir: D:/VIOATA/results/runs/svo_pro/sbs_02_pi4
+  launch_file: eee_sbs.launch
+  image_tag: svo_pro:pi4
+  bag_rate: "1.0"
+
+vins_mono:
+  bag: sbs_02.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi4/vins_mono_config/eee_sbs
+  results_dir: D:/VIOATA/results/runs/vins_mono/sbs_02_pi4
+  image_topic: /left/image_raw
+  imu_topic: /imu/imu
+  bag_rate: "1.0"
+  image_tag: vins_mono:pi4
+
+openvins:
+  dataset: sbs_02
+  datasets_dir: /mnt/usb/datasets/ros2
+  config_dir: D:/VIOATA/datasets/configs/pi4/openvins_config/eee_sbs
+  results_dir: D:/VIOATA/results/runs/openvins/sbs_02_pi4
+  mode: mono
+  bag_rate: "1.0"
+
+groundtruth:
+  file: D:/VIOATA/datasets/groundtruth/sbs_02_gt.txt
+  bag: D:/VIOATA/datasets/ros1/sbs_02.bag

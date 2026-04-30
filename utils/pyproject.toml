@@ -1,0 +1,37 @@
+[project]
+name = "viota"
+version = "1.0.0"
+description = "VIOATA — VIO Bench And Trajectory Analyser. Drives SVO Pro / VINS-Mono / OpenVINS on Raspberry Pi via SSH and post-processes the results."
+authors = [
+    {name = "Dmytro Ishchuk"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "paramiko>=3.0",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "rosbags>=0.9",
+    "tqdm>=4.65",
+    "matplotlib (>=3.10.8,<4.0.0)",
+    "smopy (>=0.0.8,<0.0.9)",
+    "Pillow>=10.0",
+    "psutil>=5.9",
+    "evo>=1.28",
+]
+
+[project.scripts]
+run-svo      = "run.run_svo:main"
+run-openvins = "run.run_openvins:main"
+run-vinsmono = "run.run_vinsmono:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [
+    {include = "run"},
+    {include = "extract"},
+]

@@ -1,0 +1,13 @@
+APE w.r.t. translation part (m)
+(with Sim(3) Umeyama alignment)
+
+       max	13.272859
+      mean	5.539174
+    median	3.761612
+       min	0.320706
+      rmse	6.503535
+       sse	60144.867897
+       std	3.407862
+
+
+--- stderr ---

@@ -1,0 +1,3 @@
+[ERROR] delta = 1.0 (m) produced an empty index list - try lower values or a less strict tolerance
+
+--- stderr ---

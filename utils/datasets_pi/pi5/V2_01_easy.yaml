@@ -1,0 +1,35 @@
+# Dataset: EuRoC MAV V2_01_easy — Pi5 run config
+# Camera: MT9V034 752x480 pinhole+radtan  IMU: ADIS16448 200Hz
+# GT source: /vicon/firefly_sbx/firefly_sbx (full 6DoF)
+
+svo_pro:
+  bag: V2_01_easy.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi5/svo_config/euroc
+  results_dir: D:/VIOATA/results/runs/svo_pro/euroc_V2_01_easy_pi5
+  launch_file: euroc.launch
+  image_tag: svo_pro:pi5
+  bag_rate: "1.0"
+
+vins_mono:
+  bag: V2_01_easy.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi5/vins_mono_config/euroc
+  results_dir: D:/VIOATA/results/runs/vins_mono/euroc_V2_01_easy_pi5
+  image_topic: /cam0/image_raw
+  imu_topic: /imu0
+  bag_rate: "1.0"
+  image_tag: vins_mono:pi5
+
+openvins:
+  dataset: V2_01_easy
+  datasets_dir: /mnt/usb/datasets/ros2
+  config_dir: D:/VIOATA/datasets/configs/pi5/openvins_config/euroc
+  results_dir: D:/VIOATA/results/runs/openvins/euroc_V2_01_easy_pi5
+  mode: mono
+  bag_rate: "1.0"
+
+groundtruth:
+  file: D:/VIOATA/datasets/groundtruth/V2_01_easy_gt.txt
+  bag: D:/VIOATA/datasets/ros2/V2_01_easy
+  topic: /vicon/firefly_sbx/firefly_sbx

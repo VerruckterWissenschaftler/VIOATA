@@ -1,0 +1,47 @@
+# Dataset: TUM-VI room3 — Pi5 run config
+# Camera: 512x512 pinhole+equidistant  IMU: BMI160 200Hz
+# GT source: /vrpn_client/raw_transform (full 6DoF)
+
+svo_pro:
+  bag: dataset-room3_512_16.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi5/svo_config/tum_vi
+  results_dir: D:/VIOATA/results/runs/svo_pro/tum_vi_room3_pi5
+  launch_file: tum_vi.launch
+  gray_image_topic: /cam0/image_raw
+  image_tag: svo_pro:pi5
+  bag_rate: "1.0"
+
+vins_mono:
+  bag: dataset-room3_512_16.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi5/vins_mono_config/tum_vi
+  results_dir: D:/VIOATA/results/runs/vins_mono/tum_vi_room3_pi5
+  image_topic: /cam0/image_raw
+  imu_topic: /imu0
+  bag_rate: "1.0"
+  image_tag: vins_mono:pi5
+  undistort:
+    fx_raw: 190.97847715128717
+    fy_raw: 190.9733070521226
+    cx_raw: 254.93170605935475
+    cy_raw: 256.8974428996504
+    k1:  0.0034823894022493434
+    k2:  0.0007150348452162257
+    k3: -0.0020532361418706202
+    k4:  0.00020293673591811182
+    width: 512
+    height: 512
+
+openvins:
+  dataset: dataset-room3_512_16
+  datasets_dir: /mnt/usb/datasets/ros2
+  config_dir: D:/VIOATA/datasets/configs/pi5/openvins_config/tum_vi
+  results_dir: D:/VIOATA/results/runs/openvins/tum_vi_room3_pi5
+  mode: mono
+  bag_rate: "1.0"
+
+groundtruth:
+  file: D:/VIOATA/datasets/groundtruth/dataset-room3_512_16_gt.txt
+  bag: D:/VIOATA/datasets/ros2/dataset-room3_512_16
+  topic: /vrpn_client/raw_transform

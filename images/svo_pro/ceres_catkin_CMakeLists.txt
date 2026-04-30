@@ -1,0 +1,14 @@
+# Lightweight ceres_catkin stub — exports the system libceres-dev instead of
+# building Ceres from source (which is very RAM-intensive).
+# Activated by the Dockerfile only if ceres_catkin's own build fails.
+
+cmake_minimum_required(VERSION 2.8.3)
+project(ceres_catkin)
+
+find_package(catkin REQUIRED)
+find_package(Ceres REQUIRED)
+
+catkin_package(
+  INCLUDE_DIRS ${CERES_INCLUDE_DIRS}
+  LIBRARIES    ${CERES_LIBRARIES}
+)

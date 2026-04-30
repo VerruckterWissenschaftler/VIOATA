@@ -1,0 +1,46 @@
+# Dataset: UZH-FPV indoor_45 seq 9 (DAVIS346) -- Pi5 run config
+# KANNALA_BRANDT fisheye -> undistort relay for VINS-Mono
+
+svo_pro:
+  bag: i45_9_davis.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi5/svo_config/indoor_45
+  results_dir: D:/VIOATA/results/runs/svo_pro/indoor_45_9_pi5
+  launch_file: outdoor_45.launch
+  image_tag: svo_pro:pi5
+  bag_rate: "1.0"
+
+vins_mono:
+  bag: i45_9_davis.bag
+  datasets_dir: /mnt/usb/datasets/ros1
+  config_dir: D:/VIOATA/datasets/configs/pi5/vins_mono_config/indoor_45_davis_pinhole
+  results_dir: D:/VIOATA/results/runs/vins_mono/indoor_45_9_pi5
+  image_topic: /dvs/image_raw
+  imu_topic: /dvs/imu
+  bag_rate: "1.0"
+  image_tag: vins_mono:pi5
+  undistort:
+    fx_raw: 171.3189331749973
+    fy_raw: 171.16692506281044
+    cx_raw: 163.16606072570642
+    cy_raw: 134.5434626825864
+    k1: -0.029972792860434635
+    k2:  0.0006320907049280105
+    k3: -0.0031606524316315924
+    k4:  0.0002443885128981053
+    width: 346
+    height: 260
+
+openvins:
+  dataset: i45_9_davis
+  datasets_dir: /mnt/usb/datasets/ros2
+  config_dir: D:/VIOATA/datasets/configs/pi5/openvins_config/indoor_45_davis
+  results_dir: D:/VIOATA/results/runs/openvins/indoor_45_9_pi5
+  mode: mono
+  bag_rate: "1.0"
+  ros1_bag: i45_9_davis.bag
+  ros1_datasets_dir: /mnt/usb/datasets/ros1
+
+groundtruth:
+  file: D:/VIOATA/datasets/groundtruth/i45_9_davis_gt.txt
+  bag: D:/VIOATA/datasets/ros2/i45_9_davis

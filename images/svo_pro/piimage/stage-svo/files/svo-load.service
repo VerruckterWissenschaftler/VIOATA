@@ -1,0 +1,15 @@
+[Unit]
+Description=Load SVO Pro Docker image on first boot
+After=docker.service
+Requires=docker.service
+ConditionPathExists=/opt/svo_pro/svo_pro_arm64.tar.gz
+
+[Service]
+Type=oneshot
+ExecStart=/opt/svo_pro/load_svo.sh
+RemainAfterExit=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

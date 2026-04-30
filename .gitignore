@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.env
+.eggs/
+*.egg-info/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local scratch
+**/_tmp/
+**/_*_local_test/
+**/logs/
+*.log
+
+# Large binary artefacts — these are ~hundreds of MB to GB-scale and are intended
+# to be shipped via Git LFS or as GitHub Release attachments rather than committed
+# to a normal git repository.
+
+# Docker image tarballs. AMD64 builds are excluded outright; ARM64 builds are
+# expected on disk locally but should not enter git unless LFS is configured.
+images/**/*amd64*.tar
+images/**/*amd64*.tar.gz
+images/**/*arm64*.tar
+images/**/*arm64*.tar.gz
+images/**/*pi4*.tar.gz
+images/**/*pi5*.tar.gz
+
+# Pi-gen build outputs (the pi-gen base + work/, deploy/ folders pi-gen creates).
+# Algorithm-specific stage recipes under images/<algo>/piimage/stage-<algo>/ stay.
+images/**/piimage/pi-gen/
+
+# Dataset bags (the bundled UZH-FPV sample is ~1 GB; full public datasets are
+# tens of GB and should be downloaded separately into datasets/).
+datasets/ros1/*.bag
+datasets/ros2/*/*.db3
+!datasets/ros1/i45_4_davis.bag
+!datasets/ros1/i45_9_davis.bag
+!datasets/ros1/i45_12_davis.bag
+!datasets/ros2/i45_4_davis/*.db3
+!datasets/ros2/i45_9_davis/*.db3
+!datasets/ros2/i45_12_davis/*.db3
+
+# Per-run output bags (large, redundant — the trajectory and summary.json are kept).
+results/runs/**/*.bag
+results/runs/**/output_bag/
+
+# Catch-all for ROS bag files (the ! rules above keep the whitelisted samples).
+*.bag
+*.db3

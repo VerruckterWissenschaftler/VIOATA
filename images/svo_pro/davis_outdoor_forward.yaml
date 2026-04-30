@@ -1,0 +1,49 @@
+cameras:
+- camera:
+    distortion:
+      parameters:
+        cols: 1
+        rows: 4
+        data: [-0.03560363132286886, 0.001974723646350411, -0.0045671620060236855, 0.0011707729112974909]
+      type: equidistant
+    image_height: 260
+    image_width: 346
+    intrinsics:
+      cols: 1
+      rows: 4
+      data: [174.23979032083346, 174.11105443010973, 163.91078563399876, 140.9726709818771]
+    label: cam
+    line-delay-nanoseconds: 0
+    type: pinhole
+  T_B_C:
+    cols: 4
+    rows: 4
+    data: [0.9998829655327208, -0.0054326243106546, 0.0143018121436559, 0.0018174135172092,
+           0.0053354139663371,  0.9999624656424598, 0.0068264679052481, 0.0067878372915426,
+          -0.0143383609698234, -0.0067493628849582, 0.9998744208676145, 0.0230854070879015,
+           0.0, 0.0, 0.0, 1.0]
+  serial_no: 0
+  calib_date: 0
+  description: DAVIS346-outdoor-forward
+label: DAVIS-outdoor-forward
+
+imu_params:
+  delay_imu_cam: -0.005808240975061038
+  max_imu_delta_t: 0.01
+  acc_max: 155.0
+  omega_max: 34
+  sigma_omega_c: 5.0e-4
+  sigma_acc_c: 4.0e-2
+  sigma_omega_bias_c: 1.2e-07
+  sigma_acc_bias_c: 1.0e-2
+  sigma_integration: 0.0
+  g: 9.8082
+  imu_rate: 1000.0
+
+imu_initialization:
+  velocity: [0.0, 0.0, 0.0]
+  omega_bias: [0.0, 0.0, 0.0]
+  acc_bias: [0.0, 0.0, 0.0]
+  velocity_sigma: 10.0       # allow Ceres to freely estimate initial velocity (bag_start mid-flight)
+  omega_bias_sigma: 0.05
+  acc_bias_sigma: 0.4
