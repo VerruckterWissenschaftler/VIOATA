@@ -1,0 +1,17 @@
+%YAML:1.0
+# NTU VIRAL eee/sbs ??? PINHOLE 752x480, VectorNav VN-100
+# Source: calibration/eee_01/camera_left.yaml + imu_v100.yaml
+cam0:
+  T_cam_imu:
+    - [ 0.02183084,  0.99975965, -0.00201407,  0.12419490]
+    - [-0.01312053,  0.00230088,  0.99991127, -0.01578678]
+    - [ 0.99967558, -0.02180248,  0.01316761, -0.00845099]
+    - [ 0.0,         0.0,         0.0,         1.0       ]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [-0.288105327549552, 0.074578284234601, 7.784489598138802e-04, -2.277853975035461e-04]
+  distortion_model: radtan
+  intrinsics: [425.0258563372763, 426.7976260903337, 386.0151866550880, 241.9130336743440]
+  resolution: [752, 480]
+  rostopic: /left/image_raw
+  timeshift_cam_imu: -0.0199575325817

@@ -1,0 +1,76 @@
+%YAML:1.0
+
+# VINS-Mono ??????? EuRoC MAV (MT9V034 752x480, ADIS16448 200Hz)
+# Source: ETH ASL EuRoC calibration (cam0, radtan)
+
+imu_topic: "/imu0"
+image_topic: "/cam0/image_raw"
+output_path: "/results/"
+
+model_type: PINHOLE
+camera_name: camera
+image_width: 752
+image_height: 480
+distortion_parameters:
+   k1: -0.28340811
+   k2:  0.07395907
+   p1:  0.00019359
+   p2:  1.76187114e-05
+projection_parameters:
+   fx: 458.654
+   fy: 457.296
+   cx: 367.215
+   cy: 248.375
+
+# 0 = use given extrinsic; 1 = online refinement; 2 = full online calibration
+estimate_extrinsic: 1
+
+# T_imu_cam (R_BC, t_BC): transforms points from camera frame to IMU/body frame
+# Derived from EuRoC T_BS (cam0) = T_cam_imu^{-1}; equals SVO T_B_C
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 0.0148655429818, -0.999880929698,  0.00414029679422,
+           0.999557249008,   0.0149672133247,  0.025715529948,
+          -0.0257744366974,  0.00375618835797, 0.999660727178]
+
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [-0.0216401454975, -0.064676986768, 0.00981073058949]
+
+td: 0.0
+
+max_cnt: 140
+min_dist: 20
+freq: 20
+F_threshold: 1.0
+show_track: 0
+equalize: 1
+fisheye: 0
+
+max_solver_time: 0.028
+max_num_iterations: 10
+keyframe_parallax: 10.0
+
+acc_n: 0.08
+gyr_n: 0.004
+acc_w: 0.00004
+gyr_w: 2.0e-6
+g_norm: 9.80665
+
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"

@@ -1,0 +1,73 @@
+%YAML:1.0
+
+# VINS-Mono — NTU VIRAL eee and sbs sequences (PINHOLE 752x480, VectorNav VN-100)
+
+imu_topic: "/imu/imu"
+image_topic: "/left/image_raw"
+output_path: "/results/"
+
+model_type: PINHOLE
+camera_name: camera
+image_width: 752
+image_height: 480
+distortion_parameters:
+   k1: -0.288105327549552
+   k2:  0.074578284234601
+   p1:  7.784489598138802e-04
+   p2: -2.277853975035461e-04
+projection_parameters:
+   fx: 4.250258563372763e+02
+   fy: 4.267976260903337e+02
+   cx: 3.860151866550880e+02
+   cy: 2.419130336743440e+02
+
+# T_imu_cam = T_Body_Cam from calibration/eee_01/camera_left.yaml
+estimate_extrinsic: 0
+
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 0.02183084, -0.01312053,  0.99967558,
+           0.99975965,  0.00230088, -0.02180248,
+          -0.00201407,  0.99991127,  0.01316761]
+
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.00552943, -0.12431302, 0.01614686]
+
+td: -0.019957
+
+max_cnt: 200
+min_dist: 20
+freq: 10
+F_threshold: 1.0
+show_track: 0
+equalize: 1
+fisheye: 0
+
+max_solver_time: 0.08
+max_num_iterations: 15
+keyframe_parallax: 5.0
+
+acc_n: 0.03654
+gyr_n: 0.00367
+acc_w: 0.000433
+gyr_w: 2.66e-05
+g_norm: 9.8082
+
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"

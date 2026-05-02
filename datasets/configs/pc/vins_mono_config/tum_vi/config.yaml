@@ -1,0 +1,75 @@
+%YAML:1.0
+
+# VINS-Mono — TUM-VI room sequences (512x512, BMI160 IMU 200Hz)
+# Camera model: KANNALA_BRANDT (equidistant Kannala-Brandt)
+# Source: TUM-VI pinhole-equi-512 calibration
+
+imu_topic: "/imu0"
+image_topic: "/cam0/image_raw"
+output_path: "/results/"
+
+model_type: KANNALA_BRANDT
+camera_name: camera
+image_width: 512
+image_height: 512
+projection_parameters:
+   k2:  0.0034823894022493434
+   k3:  0.0007150348452162257
+   k4: -0.0020532361418706202
+   k5:  0.00020293673591811182
+   mu: 190.97847715128717
+   mv: 190.9733070521226
+   u0: 254.93170605935475
+   v0: 256.8974428996504
+
+# T_imu_cam (R_BC, t_BC): transforms points from camera frame to IMU/body frame
+# R_BC = T_cam_imu^{-1}.R = R_ic^T; t_BC = -R_ic^T * t_ic
+estimate_extrinsic: 1
+
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [-0.9995250378696743,  0.0075019185074052044, -0.02989013031643309,
+           0.029615343885863205, -0.03439736061393144,  -0.998969345370175,
+          -0.008522328211654736, -0.9993800792498829,    0.03415885127385616]
+
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.045574, -0.071165, -0.044682]
+
+td: 0.0
+
+max_cnt: 200
+min_dist: 20
+freq: 16
+F_threshold: 1.0
+show_track: 0
+equalize: 1
+fisheye: 1
+
+max_solver_time: 0.04
+max_num_iterations: 15
+keyframe_parallax: 10.0
+
+acc_n: 0.0028
+gyr_n: 0.00016
+acc_w: 0.00086
+gyr_w: 2.2e-5
+g_norm: 9.80665
+
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"

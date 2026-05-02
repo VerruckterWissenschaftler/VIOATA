@@ -1,0 +1,18 @@
+<!-- Launch file for SVO Pro with TUM-VI dataset (512x512 equidistant, BMI160 IMU) -->
+<launch>
+  <arg name="calib_file"  default="/config/tum_vi_calib.yaml"/>
+  <arg name="params_file" default="/config/tum_vi_params.yaml"/>
+
+  <param name="/use_sim_time" value="true"/>
+
+  <node pkg="svo_ros" type="svo_node" name="svo" clear_params="true" output="screen" args="--v=0">
+
+    <param name="cam0_topic" value="/cam0/image_raw" type="str"/>
+    <param name="imu_topic"  value="/imu0"           type="str"/>
+
+    <param name="calib_file" value="$(arg calib_file)"/>
+    <rosparam file="$(arg params_file)"/>
+    <param name="runlc" value="false"/>
+
+  </node>
+</launch>

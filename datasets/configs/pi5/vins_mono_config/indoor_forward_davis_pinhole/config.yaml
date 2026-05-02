@@ -1,0 +1,74 @@
+%YAML:1.0
+
+# VINS-Mono - UZH-FPV indoor_forward DAVIS346
+# Relay undistorts KANNALA_BRANDT -> PINHOLE (balance=0, same K as raw image)
+# All distortion zeroed after relay
+
+imu_topic: "/dvs/imu"
+image_topic: "/dvs/image_raw"
+output_path: "/results/"
+
+model_type: PINHOLE
+camera_name: camera
+image_width: 346
+image_height: 260
+distortion_parameters:
+   k1: 0.0
+   k2: 0.0
+   p1: 0.0
+   p2: 0.0
+projection_parameters:
+   fx: 172.98992850734132
+   fy: 172.98303181090185
+   cx: 163.33639726024606
+   cy: 134.99537889030861
+
+estimate_extrinsic: 0
+
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 0.9999711474, -0.0014085305, 0.0074646047,
+           0.0013817011, 0.9999925720, 0.0035981642,
+           -0.0074696174, -0.0035877466, 0.9999656659]
+
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.0000190536, 0.0044151920, 0.0275323022]
+
+td: 0.005533
+
+max_cnt: 140
+min_dist: 20
+freq: 20
+F_threshold: 1.0
+show_track: 0
+equalize: 1
+fisheye: 0
+
+max_solver_time: 0.056
+max_num_iterations: 10
+keyframe_parallax: 5.0
+
+acc_n: 0.1
+gyr_n: 0.05
+acc_w: 0.002
+gyr_w: 4.0e-05
+g_norm: 9.81007
+
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"

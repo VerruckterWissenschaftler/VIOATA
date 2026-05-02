@@ -1,0 +1,18 @@
+%YAML:1.0 # need to specify the file type at the top!
+
+# DAVIS346 camera-IMU calibration
+# Source: UZH-FPV outdoor_forward_calib_davis/camchain-imucam-..outdoor_forward_calib_davis_imu.yaml
+cam0:
+  T_cam_imu:
+    - [ 0.9998829655327196,  0.005335413966337045, -0.014338360969823338, -0.0015224098391112568]
+    - [-0.005432624310654592, 0.9999624656424586,  -0.006749362884958196, -0.006621897399791399]
+    - [ 0.014301812143655866, 0.006826467905248080,  0.9998744208676132,  -0.023154837302635834]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [-0.03560363132286886, 0.001974723646350411, -0.0045671620060236855, 0.0011707729112974909]
+  distortion_model: equidistant
+  intrinsics: [174.23979032083346, 174.11105443010973, 163.91078563399876, 140.9726709818771]
+  resolution: [346, 260]
+  rostopic: /dvs/image_raw
+  timeshift_cam_imu: 0.005808240975061038

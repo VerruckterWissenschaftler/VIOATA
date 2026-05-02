@@ -15,6 +15,10 @@ the EVO toolkit (APE and RPE under both SE(3) and Sim(3) alignment).
 The full benchmark in the thesis covers 192 runs: 2 platforms × 3 algorithms
 × 32 sequences from 4 public datasets (EuRoC MAV, TUM-VI, UZH-FPV, NTU VIRAL).
 
+Link on datasets: https://drive.google.com/drive/folders/1x-idVMGbQcJVFA32LSI4vZ3tIYmqNDro?usp=sharing
+
+Link on images (for pi4/pi5 and amd64 architecture): https://drive.google.com/drive/folders/1wqqsZGNPGs3tnimZ-y7inIc_cis8tRUr?usp=sharing
+
 ---
 
 ## Repository layout

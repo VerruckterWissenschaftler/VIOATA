@@ -1,0 +1,61 @@
+%YAML:1.0
+
+# VINS-Mono — DJI Neo M3, nadir camera 320x240
+# WARNING: IMU angular velocity derived from 18Hz Euler angles (noisy).
+
+imu_topic: "/imu0"
+image_topic: "/cam0/image_raw"
+output_path: "/results/"
+
+model_type: PINHOLE
+camera_name: cam0
+image_width: 320
+image_height: 240
+distortion_parameters:
+   k1: -0.014675
+   k2: -0.050219
+   p1:  0.032089
+   p2: -0.005428
+projection_parameters:
+   fx: 156.935
+   fy: 157.274
+   cx: 160.333
+   cy: 125.975
+
+# Nadir camera: 180deg rotation around x-axis
+estimate_extrinsic: 1
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1.0,  0.0,  0.0,
+           0.0, -1.0,  0.0,
+           0.0,  0.0, -1.0]
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.0, 0.0, 0.0]
+
+acc_n: 0.1
+gyr_n: 0.05
+acc_w: 0.002
+gyr_w: 0.002
+g_norm: 9.80665
+
+max_solver_time: 0.04
+max_num_iterations: 8
+keyframe_parallax: 10.0
+
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"

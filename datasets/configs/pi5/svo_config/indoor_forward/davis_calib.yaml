@@ -1,0 +1,48 @@
+label: "indoor_forward_davis"
+id: indoor_forward_calib_davis
+cameras:
+- camera:
+    label: cam0
+    id: indoor_forward_davis_cam0
+    line-delay-nanoseconds: 0
+    image_height: 260
+    image_width: 346
+    type: pinhole
+    intrinsics:
+      cols: 1
+      rows: 4
+      data: [172.98992850734132, 172.98303181090185, 163.33639726024606, 134.99537889030861]
+    distortion:
+      type: equidistant
+      parameters:
+        cols: 1
+        rows: 4
+        data: [-0.027576733308582076, -0.006593578674675004, 0.0008566938165177085, -0.00030899587045247486]
+  T_B_C:
+    cols: 4
+    rows: 4
+    data: [ 0.9999711474430532, -0.0014085305353607, 0.0074646046884449, 0.0000190535784730,
+            0.0013817010649268, 0.9999925720306123, 0.0035981642219380, 0.0044151919716530,
+            -0.0074696173657677, -0.0035877465534526, 0.9999656658561220, 0.0275323022482817,
+            0.0, 0.0, 0.0, 1.0]
+
+imu_params:
+  delay_imu_cam: 0.005532805640108713
+  max_imu_delta_t: 0.01
+  acc_max: 176.0
+  omega_max: 17.0
+  sigma_omega_c: 0.05
+  sigma_acc_c: 0.1
+  sigma_omega_bias_c: 4.0e-05
+  sigma_acc_bias_c: 0.002
+  sigma_integration: 0.0
+  g: 9.8082
+  imu_rate: 1000
+
+imu_initialization:
+  velocity: [0.0, 0.0, 0.0]
+  omega_bias: [0.0, 0.0, 0.0]
+  acc_bias: [0.0, 0.0, 0.0]
+  velocity_sigma: 2.0
+  omega_bias_sigma: 0.01
+  acc_bias_sigma: 0.1

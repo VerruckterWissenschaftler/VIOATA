@@ -1,0 +1,15 @@
+<!-- SVO Pro launch — NTU VIRAL eee and sbs sequences -->
+<launch>
+  <arg name="calib_file"  default="/config/eee_sbs_calib.yaml"/>
+  <arg name="params_file" default="/config/eee_sbs_params.yaml"/>
+
+  <param name="/use_sim_time" value="true"/>
+
+  <node pkg="svo_ros" type="svo_node" name="svo" clear_params="true" output="screen" args="--v=0">
+    <param name="cam0_topic" value="/left/image_raw" type="str"/>
+    <param name="imu_topic"  value="/imu/imu"        type="str"/>
+    <param name="calib_file" value="$(arg calib_file)"/>
+    <rosparam file="$(arg params_file)"/>
+    <param name="runlc" value="false"/>
+  </node>
+</launch>

@@ -1,0 +1,18 @@
+%YAML:1.0
+# DAVIS346 outdoor_forward -- UZH-FPV
+# Intrinsics from of_1_davis kalibr calibration (equidistant model, balance=0)
+# Extrinsics T_cam_imu = inverse of VINS T_imu_cam (davis_outdoor_pinhole.yaml)
+cam0:
+  T_cam_imu:
+    - [ 0.9998830,  0.0053354, -0.0143384, -0.001522]
+    - [-0.0054326,  0.9999625, -0.0067494, -0.006622]
+    - [ 0.0143018,  0.0068265,  0.9998744, -0.023155]
+    - [0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [-0.03560363132286886, 0.001974723646350411, -0.0045671620060236855, 0.0011707729112974909]
+  distortion_model: equidistant
+  intrinsics: [174.23979032083346, 174.11105443010973, 163.91078563399876, 140.9726709818771]
+  resolution: [346, 260]
+  rostopic: /dvs/image_raw
+  timeshift_cam_imu: 0.0058

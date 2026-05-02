@@ -1,0 +1,84 @@
+%YAML:1.0
+
+# VINS-Mono config — UZH-FPV outdoor_forward DAVIS346
+# Camera model: KANNALA_BRANDT (equidistant fisheye)
+# Source: outdoor_forward_calib_davis calibration
+
+#common parameters
+imu_topic: "/dvs/imu"
+image_topic: "/dvs/image_raw"
+output_path: "/results/"
+
+#camera calibration
+model_type: KANNALA_BRANDT
+camera_name: camera
+image_width: 346
+image_height: 260
+projection_parameters:
+   k2: -0.03560363132286886
+   k3:  0.001974723646350411
+   k4: -0.0045671620060236855
+   k5:  0.0011707729112974909
+   mu: 174.23979032083346
+   mv: 174.11105443010973
+   u0: 163.91078563399876
+   v0: 140.9726709818771
+
+# Extrinsic: T_imu_cam (from calibration)
+# T_imu_cam = body_T_cam0 — verified vs ORB-SLAM3 IMU.T_b_c1
+estimate_extrinsic: 0
+
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 0.9998830, -0.0054326,  0.0143018,
+           0.0053354,  0.9999625,  0.0068265,
+          -0.0143384, -0.0067494,  0.9998744]
+
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.001817, 0.006788, 0.023086]
+
+# Time offset: t_imu = t_cam + td
+td: 0.0058
+
+#feature tracker
+max_cnt: 200
+min_dist: 20
+freq: 10
+F_threshold: 1.0
+show_track: 0
+equalize: 1
+fisheye: 0
+
+#optimization
+max_solver_time: 0.08
+max_num_iterations: 15
+keyframe_parallax: 5.0
+
+#IMU noise (UZH-FPV DAVIS IMU)
+acc_n: 0.1
+gyr_n: 0.05
+acc_w: 0.01
+gyr_w: 4.0e-05
+g_norm: 9.81007
+
+#loop closure (disabled for benchmarking)
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+#rolling shutter
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+#visualization
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"

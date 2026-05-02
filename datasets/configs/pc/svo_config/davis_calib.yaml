@@ -1,0 +1,48 @@
+label: "outdoor_forward_davis"
+id: outdoor_forward_calib_davis
+cameras:
+- camera:
+    label: cam0
+    id: outdoor_forward_davis_cam0
+    line-delay-nanoseconds: 0
+    image_height: 260
+    image_width: 346
+    type: pinhole
+    intrinsics:
+      cols: 1
+      rows: 4
+      data: [174.23979032083346, 174.11105443010973, 163.91078563399876, 140.9726709818771]
+    distortion:
+      type: equidistant
+      parameters:
+        cols: 1
+        rows: 4
+        data: [-0.03560363132286886, 0.001974723646350411, -0.0045671620060236855, 0.0011707729112974909]
+  T_B_C:
+    cols: 4
+    rows: 4
+    data: [ 0.9998829655327196, -0.005432624310654592,  0.014301812143655866,  0.001817,
+            0.005335413966337045,  0.9999624656424586,  0.006826467905248080,  0.006788,
+           -0.014338360969823338, -0.006749362884958196,  0.9998744208676132,  0.023086,
+            0.0, 0.0, 0.0, 1.0]
+
+imu_params:
+  delay_imu_cam: 0.005808240975061038
+  max_imu_delta_t: 0.01
+  acc_max: 176.0
+  omega_max: 17.0
+  sigma_omega_c: 0.05
+  sigma_acc_c: 0.1
+  sigma_omega_bias_c: 4.0e-05
+  sigma_acc_bias_c: 0.002
+  sigma_integration: 0.0
+  g: 9.8082
+  imu_rate: 1000
+
+imu_initialization:
+  velocity: [0.0, 0.0, 0.0]
+  omega_bias: [0.0, 0.0, 0.0]
+  acc_bias: [0.0, 0.0, 0.0]
+  velocity_sigma: 2.0
+  omega_bias_sigma: 0.01
+  acc_bias_sigma: 0.1

@@ -1,0 +1,25 @@
+<!-- Launch file for SVO Pro with Davis camera (DJI bag) -->
+<launch>
+  <arg name="calib_file"  default="/config/davis_calib.yaml"/>
+  <arg name="params_file" default="/config/davis_params.yaml"/>
+
+  <param name="/use_sim_time" value="true"/>
+
+  <!-- SVO node -->
+  <node pkg="svo_ros" type="svo_node" name="svo" clear_params="true" output="screen" args="--v=0">
+
+    <!-- Camera topic -->
+    <param name="cam0_topic" value="/dvs/image_raw" type="str"/>
+
+    <!-- IMU topic -->
+    <param name="imu_topic" value="/dvs/imu" type="str"/>
+
+    <!-- Calibration file (mounted from USB) -->
+    <param name="calib_file" value="$(arg calib_file)"/>
+
+    <!-- Algorithm parameters (mounted from USB) -->
+    <rosparam file="$(arg params_file)"/>
+    <param name="runlc" value="false"/>
+
+  </node>
+</launch>

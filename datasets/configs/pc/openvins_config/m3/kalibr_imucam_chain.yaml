@@ -1,0 +1,16 @@
+%YAML:1.0
+# DJI Neo M3 — nadir camera 320x240
+cam0:
+  T_cam_imu:
+    - [ 1.0,  0.0,  0.0, 0.0]
+    - [ 0.0, -1.0,  0.0, 0.0]
+    - [ 0.0,  0.0, -1.0, 0.0]
+    - [ 0.0,  0.0,  0.0, 1.0]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [-0.014675, -0.050219, 0.032089, -0.005428]
+  distortion_model: radtan
+  intrinsics: [156.935, 157.274, 160.333, 125.975]
+  resolution: [320, 240]
+  rostopic: /cam0/image_raw
+  timeshift_cam_imu: 0.0

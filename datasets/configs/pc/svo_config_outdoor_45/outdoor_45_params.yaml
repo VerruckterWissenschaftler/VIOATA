@@ -1,0 +1,67 @@
+automatic_reinitialization: True
+pipeline_is_stereo: False
+
+max_fts: 180
+max_map_fts: 300
+max_n_kfs: 10
+quality_min_fts: 40
+
+map_scale: 1.5
+
+kfselect_criterion: FORWARD
+kfselect_numkfs_upper_thresh: 140
+kfselect_numkfs_lower_thresh: 100
+kfselect_min_dist_metric: 0.1
+kfselect_min_angle: 20
+kfselect_min_disparity: 40
+update_seeds_with_old_keyframes: True
+
+img_align_est_illumination_gain: true
+img_align_est_illumination_offset: true
+depth_filter_affine_est_offset: true
+depth_filter_affine_est_gain: false
+reprojector_affine_est_offset: true
+reprojector_affine_est_gain: false
+
+init_min_features: 40
+init_min_disparity: 20
+
+# DAVIS346 346x260 equidistant fisheye
+grid_size: 25
+n_pyr_levels: 3
+detector_threshold_primary: 5
+detector_threshold_secondary: 200
+detector_threshold_shitomasi: 50
+
+img_align_max_level: 4
+img_align_min_level: 2
+
+use_async_reprojectors: False
+reprojector_max_n_kfs: 5
+scan_epi_unit_sphere: True
+reproject_unconverged_seeds: True
+max_unconverged_seeds_ratio: 0.2
+
+poseoptim_thresh: 2.0
+poseoptim_using_unit_sphere: True
+
+seed_convergence_sigma2_thresh: 200
+mappoint_convergence_sigma2_thresh: 500
+
+relocalization_max_trials: 5
+
+use_imu: true
+poseoptim_prior_lambda: 10.0
+img_align_prior_lambda_rot: 10.0
+img_align_prior_lambda_trans: 0.0
+
+publish_every_nth_dense_input: 5
+publish_marker_scale: 0.5
+publish_active_kfs: True
+
+max_depth_inv: 0.05
+min_depth_inv: 1.0
+mean_depth_inv: 0.3
+
+use_ceres_backend: false
+runlc: False

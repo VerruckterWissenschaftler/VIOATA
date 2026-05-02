@@ -1,0 +1,17 @@
+%YAML:1.0
+# EuRoC MAV — cam0 (MT9V034 752x480, pinhole+radtan)
+# T_cam_imu = T_BS^{-1} for cam0, from EuRoC sensor.yaml
+cam0:
+  T_cam_imu:
+    - [ 0.0148655429818,  0.999557249008, -0.0257744366974,  0.065222]
+    - [-0.999880929698,   0.0149672133247,  0.00375618835797, -0.020706]
+    - [ 0.00414029679422, 0.025715529948,   0.999660727178,  -0.008055]
+    - [ 0.0,              0.0,              0.0,               1.0]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [-0.28340811, 0.07395907, 0.00019359, 1.76187114e-05]
+  distortion_model: radtan
+  intrinsics: [458.654, 457.296, 367.215, 248.375]
+  resolution: [752, 480]
+  rostopic: /cam0/image_raw
+  timeshift_cam_imu: 0.0

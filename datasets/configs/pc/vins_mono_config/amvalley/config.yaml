@@ -1,0 +1,73 @@
+%YAML:1.0
+
+# VINS-Mono — NTU VIRAL AMvalley (DJI M600, PINHOLE 612x512 at 0.25x scale, ~10Hz)
+# NOTE: T_cam_imu not calibrated — using estimate_extrinsic: 2 (full online calibration)
+
+imu_topic: "/dji_osdk_ros/imu"
+image_topic: "/left_camera/image_raw"
+output_path: "/results/"
+
+model_type: PINHOLE
+camera_name: camera
+image_width: 612
+image_height: 512
+distortion_parameters:
+   k1: -0.052
+   k2:  0.1168
+   p1:  0.0015
+   p2:  0.00013
+projection_parameters:
+   fx: 363.47
+   fy: 363.21
+   cx: 295.63
+   cy: 261.46
+
+estimate_extrinsic: 2
+
+extrinsicRotation: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [1.0, 0.0, 0.0,
+          0.0, 1.0, 0.0,
+          0.0, 0.0, 1.0]
+
+extrinsicTranslation: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [0.0, 0.0, 0.0]
+
+td: 0.0
+
+max_cnt: 150
+min_dist: 20
+freq: 10
+F_threshold: 1.0
+show_track: 0
+equalize: 1
+fisheye: 0
+
+max_solver_time: 0.08
+max_num_iterations: 15
+keyframe_parallax: 10.0
+
+acc_n: 0.1
+gyr_n: 0.01
+acc_w: 0.01
+gyr_w: 0.001
+g_norm: 9.80665
+
+loop_closure: 0
+load_previous_pose_graph: 0
+fast_relocalization: 0
+pose_graph_save_path: "/results/pose_graph/"
+
+rolling_shutter: 0
+rolling_shutter_tr: 0
+
+save_image: 0
+visualize_imu_forward: 0
+visualize_camera_size: 0.4
+
+brief_pattern_file: "/catkin_ws/support_files/brief_pattern.yml"
